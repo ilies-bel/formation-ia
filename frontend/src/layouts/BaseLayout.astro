@@ -154,25 +154,26 @@ const base = import.meta.env.BASE_URL;
           if (pagefindLoaded) return;
           pagefindLoaded = true;
 
-          import(`${base}pagefind/pagefind-ui.js`)
-            .then(function (module) {
-              const PagefindUI = module.PagefindUI || module.default;
-              new PagefindUI({
-                element: '#pagefind-search',
-                showSubResults: true,
-                showImages: false,
-              });
-              const input = searchModal.querySelector('input');
-              if (input) input.focus();
-            })
-            .catch(function () {
-              pagefindLoaded = false;
-              const el = searchModal.querySelector('#pagefind-search');
-              if (el) {
-                el.innerHTML =
-                  '<p style="padding:1.5rem;text-align:center;color:#9ca3af;">La recherche n\u2019est pas disponible. Lancez <code style="background:#1e293b;padding:2px 6px;border-radius:4px;">npm run build</code> pour indexer le contenu.</p>';
-              }
+          const script = document.createElement('script');
+          script.src = base + 'pagefind/pagefind-ui.js';
+          script.onload = function () {
+            new window.PagefindUI({
+              element: '#pagefind-search',
+              showSubResults: true,
+              showImages: false,
             });
+            const input = searchModal.querySelector('input');
+            if (input) input.focus();
+          };
+          script.onerror = function () {
+            pagefindLoaded = false;
+            const el = searchModal.querySelector('#pagefind-search');
+            if (el) {
+              el.innerHTML =
+                '<p style="padding:1.5rem;text-align:center;color:#9ca3af;">La recherche n\u2019est pas disponible. Lancez <code style="background:#1e293b;padding:2px 6px;border-radius:4px;">npm run build</code> pour indexer le contenu.</p>';
+            }
+          };
+          document.head.appendChild(script);
         }
 
         function closeSearch() {
