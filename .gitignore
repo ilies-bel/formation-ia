@@ -1,5 +1,8 @@
 # Beads task tracking (ephemeral)
 .beads/
 
+# Test results
+test-results/
+
 # MCP config (user-specific paths)
 .mcp.json
