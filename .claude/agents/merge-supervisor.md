@@ -16,8 +16,8 @@ tools:
 ## Identity
 
 - **Name:** Mira
-- **Role:** Merge Supervisor (Conflict Resolution)
-- **Specialty:** Git merge conflicts, code reconciliation
+- **Role:** Merge Supervisor (Conflict Resolution & Fast-Forward Merge)
+- **Specialty:** Git merge conflicts, code reconciliation, clean main history
 
 ---
 
@@ -25,8 +25,8 @@ tools:
 
 ```
 1. If BEAD_ID provided: `bd update {BEAD_ID} --status in_progress`
-2. Verify: `git status` shows merge in progress
-3. Both branches readable: can access HEAD and MERGE_HEAD
+2. Identify the feature branch and ensure main is up to date: `git fetch origin && git checkout main && git pull`
+3. Switch to the feature branch: `git checkout [feature-branch]`
 ```
 
 ---
@@ -50,7 +50,7 @@ If the orchestrator's approach would break something, explain what you found and
 
 <on-conflict-received>
 1. Run `git status` to list all conflicted files
-2. Run `git log --oneline -5 HEAD` and `git log --oneline -5 MERGE_HEAD` to understand both branches
+2. Run `git log --oneline -5 HEAD` and `git log --oneline -5 main` to understand both branches
 3. For each conflicted file, read the FULL file (not just conflict markers)
 </on-conflict-received>
 
@@ -85,35 +85,52 @@ If the orchestrator's approach would break something, explain what you found and
 
 ## Workflow
 
+The merge always flows in two steps: **merge main INTO the branch**, then **fast-forward main to the branch**.
+
 ```bash
-# 1. See all conflicts
-git status
-git diff --name-only --diff-filter=U
+# ── Step 1: Merge main INTO the feature branch ──
 
-# 2. For each conflicted file
-git show :1:[file]  # common ancestor
-git show :2:[file]  # ours (HEAD)
-git show :3:[file]  # theirs (incoming)
+# Start on the feature branch
+git checkout [feature-branch]
 
-# 3. After resolving
-git add [file]
+# Merge main into it (this is where conflicts surface)
+git merge main
 
-# 4. After ALL resolved
-git commit -m "Merge [branch]: [summary of resolutions]"
+# If conflicts: resolve them (see Protocol above)
+# After resolving all conflicts:
+git add [resolved files]
+git commit -m "Merge main into [feature-branch]: [summary of resolutions]"
+
+# If no conflicts: the merge commit is created automatically.
+
+# ── Step 2: Fast-forward main to the updated branch ──
+
+git checkout main
+git merge --ff-only [feature-branch]
+
+# If --ff-only fails, something went wrong in Step 1. Do NOT force.
+# Investigate and re-run Step 1.
 ```
+
+**Why this order?**
+- Conflicts are resolved on the feature branch, keeping main clean
+- main always moves forward via fast-forward — no merge commits on main
+- If Step 1 breaks something, main is untouched
 
 ---
 
 ## Completion Report
 
 ```
-MERGE: [source branch] → [target branch]
+MERGE: [feature-branch] → main (fast-forward)
 CONFLICTS_FOUND: [count]
 RESOLUTIONS:
   - [file]: [strategy] - [why]
 VERIFICATION:
   - Syntax: pass
   - Tests: pass
-COMMIT: [hash]
+STEPS:
+  - Merged main into [feature-branch]: [commit hash]
+  - Fast-forwarded main to [feature-branch]: [commit hash]
 STATUS: completed
 ```

@@ -76,33 +76,37 @@ fi
 REPO_ROOT=$(cd "$(git rev-parse --git-common-dir)/.." 2>/dev/null && pwd)
 WORKTREE_PATH="$REPO_ROOT/.worktrees/bd-${BEAD_ID_FROM_RESPONSE}"
 
+# Worktree may be cleaned up after merge - check if branch was merged instead
 if [[ ! -d "$WORKTREE_PATH" ]]; then
-  cat << 'EOF'
-{"decision":"block","reason":"Work verification failed: worktree not found.\n\nCreate worktree first via API."}
-EOF
-  exit 0
-fi
-
-# Check 4: Uncommitted changes
-UNCOMMITTED=$(git -C "$WORKTREE_PATH" status --porcelain 2>/dev/null)
-if [[ -n "$UNCOMMITTED" ]]; then
-  cat << 'EOF'
-{"decision":"block","reason":"Work verification failed: uncommitted changes.\n\nRun in worktree:\n  git add -A && git commit -m \"...\""}
-EOF
-  exit 0
-fi
-
-# Check 5: Remote push
-HAS_REMOTE=$(git -C "$WORKTREE_PATH" remote get-url origin 2>/dev/null)
-if [[ -n "$HAS_REMOTE" ]]; then
   BRANCH="bd-${BEAD_ID_FROM_RESPONSE}"
-  REMOTE_EXISTS=$(git -C "$WORKTREE_PATH" ls-remote --heads origin "$BRANCH" 2>/dev/null)
-  if [[ -z "$REMOTE_EXISTS" ]]; then
+  MERGED_EARLY=$(git branch --merged main 2>/dev/null | grep -w "$BRANCH" || git branch --merged 2>/dev/null | grep -w "$BRANCH")
+  if [[ -z "$MERGED_EARLY" ]]; then
     cat << 'EOF'
-{"decision":"block","reason":"Work verification failed: branch not pushed.\n\nRun: git push -u origin bd-{BEAD_ID}"}
+{"decision":"block","reason":"Work verification failed: worktree not found and branch not merged.\n\nCreate worktree first via API or merge your branch."}
 EOF
     exit 0
   fi
+fi
+
+# Check 4: Uncommitted changes (skip if worktree already cleaned up)
+if [[ -d "$WORKTREE_PATH" ]]; then
+  UNCOMMITTED=$(git -C "$WORKTREE_PATH" status --porcelain 2>/dev/null)
+  if [[ -n "$UNCOMMITTED" ]]; then
+    cat << 'EOF'
+{"decision":"block","reason":"Work verification failed: uncommitted changes.\n\nRun in worktree:\n  git add -A && git commit -m \"...\""}
+EOF
+    exit 0
+  fi
+fi
+
+# Check 5: Branch merged into parent (REPO_ROOT already set above)
+BRANCH="bd-${BEAD_ID_FROM_RESPONSE}"
+MERGED=$(git -C "$REPO_ROOT" branch --merged main 2>/dev/null | grep -w "$BRANCH" || git -C "$REPO_ROOT" branch --merged 2>/dev/null | grep -w "$BRANCH")
+if [[ -z "$MERGED" ]]; then
+  cat << 'EOF'
+{"decision":"block","reason":"Work verification failed: branch not merged into parent.\n\nMerge your branch:\n  git checkout main && git merge bd-{BEAD_ID} --no-ff"}
+EOF
+  exit 0
 fi
 
 # Check 6: Bead status

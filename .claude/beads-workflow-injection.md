@@ -74,43 +74,55 @@ WARNING: You will be BLOCKED if you skip any step. Execute ALL in order:
    git add -A && git commit -m "..."
    ```
 
-2. **Push to remote:**
-   ```bash
-   git push origin bd-{BEAD_ID}
-   ```
-
-3. **Optionally log learnings:**
+2. **Optionally log learnings:**
    ```bash
    bd comment {BEAD_ID} "LEARNED: [key technical insight]"
    ```
    If you discovered a gotcha or pattern worth remembering, log it. Not required.
 
-4. **Leave completion comment:**
+3. **Leave completion comment:**
    ```bash
    bd comment {BEAD_ID} "Completed: [summary]"
    ```
 
-5. **Mark status:**
+4. **Merge into parent branch:**
+   ```bash
+   REPO_ROOT=$(git rev-parse --show-toplevel)
+   PARENT_BRANCH="main"  # For epic children, use the epic branch: bd-{EPIC_ID}
+
+   # Go to main repo and merge
+   git -C "$REPO_ROOT" checkout "$PARENT_BRANCH"
+   git -C "$REPO_ROOT" merge bd-{BEAD_ID} --no-ff -m "Merge bd-{BEAD_ID}: [summary]"
+   git -C "$REPO_ROOT" push origin "$PARENT_BRANCH"
+   ```
+   For epic children, replace `PARENT_BRANCH="main"` with `PARENT_BRANCH="bd-{EPIC_ID}"`.
+
+5. **Clean up worktree:**
+   ```bash
+   git -C "$REPO_ROOT" worktree remove .worktrees/bd-{BEAD_ID}
+   git -C "$REPO_ROOT" branch -d bd-{BEAD_ID}
+   ```
+
+6. **Mark status:**
    ```bash
    bd update {BEAD_ID} --status inreview
    ```
 
-6. **Return completion report:**
+7. **Return completion report:**
    ```
    BEAD {BEAD_ID} COMPLETE
-   Worktree: .worktrees/bd-{BEAD_ID}
+   Branch: merged into {PARENT_BRANCH}
    Files: [names only]
    Tests: pass
    Summary: [1 sentence]
    ```
 
-The SubagentStop hook verifies: worktree exists, no uncommitted changes, pushed to remote, bead status updated.
+The SubagentStop hook verifies: merge completed, no uncommitted changes, bead status updated.
 </on-completion>
 
 <banned>
 - Working directly on main branch
 - Implementing without BEAD_ID
-- Merging your own branch (user merges via PR)
 - Editing files outside your worktree
 </banned>
 </beads-workflow>
