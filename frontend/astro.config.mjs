@@ -46,7 +46,7 @@ function pagefindDevPlugin() {
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://your-username.github.io',
+  site: 'https://ilies-bel.github.io',
   base: '/formation-ia/',
   output: 'static',
   vite: {
