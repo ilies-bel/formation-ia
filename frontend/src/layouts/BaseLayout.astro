@@ -112,50 +112,72 @@ const base = import.meta.env.BASE_URL;
     <script is:inline define:vars={{ base }}>
       window.addEventListener('DOMContentLoaded', () => {
         const trigger = document.getElementById('search-trigger');
-        const container = document.getElementById('search-container');
-        if (!trigger || !container) return;
+        if (!trigger) return;
 
-        let searchLoaded = false;
+        let searchModal = null;
+        let pagefindLoaded = false;
+
+        function createModal() {
+          const wrapper = document.createElement('div');
+          wrapper.id = 'search-modal';
+          wrapper.className =
+            'fixed inset-0 z-[100] flex items-start justify-center pt-24 px-4';
+          wrapper.style.animation = 'fadeIn 0.15s ease-out';
+          wrapper.innerHTML = `
+            <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" id="search-backdrop"></div>
+            <div class="relative w-full max-w-2xl bg-navy-900 border border-navy-700/50 rounded-2xl shadow-2xl shadow-black/40 overflow-hidden" style="animation: fadeUp 0.2s ease-out">
+              <div id="pagefind-search"></div>
+            </div>
+          `;
+          document.body.appendChild(wrapper);
+          wrapper
+            .querySelector('#search-backdrop')
+            ?.addEventListener('click', closeSearch);
+          return wrapper;
+        }
 
         function openSearch() {
-          if (searchLoaded) return;
-          searchLoaded = true;
-
-          import(`${base}pagefind/pagefind-ui.js`).then(({ PagefindUI }) => {
-            const wrapper = document.createElement('div');
-            wrapper.id = 'search-modal';
-            wrapper.className =
-              'fixed inset-0 z-[100] flex items-start justify-center pt-24 px-4';
-            wrapper.style.animation = 'fadeIn 0.15s ease-out';
-            wrapper.innerHTML = `
-              <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" id="search-backdrop"></div>
-              <div class="relative w-full max-w-2xl bg-navy-900 border border-navy-700/50 rounded-2xl shadow-2xl shadow-black/40 overflow-hidden" style="animation: fadeUp 0.2s ease-out">
-                <div id="pagefind-search"></div>
-              </div>
-            `;
-            document.body.appendChild(wrapper);
-
-            new PagefindUI({
-              element: '#pagefind-search',
-              showSubResults: true,
-              showImages: false,
-            });
-
-            const input = wrapper.querySelector('input');
-            if (input) input.focus();
-
-            document
-              .getElementById('search-backdrop')
-              ?.addEventListener('click', closeSearch);
+          if (searchModal) {
+            searchModal.style.display = '';
+            const input = searchModal.querySelector('input');
+            if (input) {
+              input.focus();
+              input.select();
+            }
             document.addEventListener('keydown', handleEsc);
-          });
+            return;
+          }
+
+          searchModal = createModal();
+          document.addEventListener('keydown', handleEsc);
+
+          if (pagefindLoaded) return;
+          pagefindLoaded = true;
+
+          import(`${base}pagefind/pagefind-ui.js`)
+            .then(function (module) {
+              const PagefindUI = module.PagefindUI || module.default;
+              new PagefindUI({
+                element: '#pagefind-search',
+                showSubResults: true,
+                showImages: false,
+              });
+              const input = searchModal.querySelector('input');
+              if (input) input.focus();
+            })
+            .catch(function () {
+              pagefindLoaded = false;
+              const el = searchModal.querySelector('#pagefind-search');
+              if (el) {
+                el.innerHTML =
+                  '<p style="padding:1.5rem;text-align:center;color:#9ca3af;">La recherche n\u2019est pas disponible. Lancez <code style="background:#1e293b;padding:2px 6px;border-radius:4px;">npm run build</code> pour indexer le contenu.</p>';
+              }
+            });
         }
 
         function closeSearch() {
-          const wrapper = document.getElementById('search-modal');
-          if (wrapper) {
-            wrapper.remove();
-            searchLoaded = false;
+          if (searchModal) {
+            searchModal.style.display = 'none';
           }
           document.removeEventListener('keydown', handleEsc);
         }
@@ -167,11 +189,14 @@ const base = import.meta.env.BASE_URL;
         trigger.addEventListener('click', openSearch);
 
         // Cmd+K shortcut
-        document.addEventListener('keydown', (e) => {
+        document.addEventListener('keydown', function (e) {
           if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
             e.preventDefault();
-            if (searchLoaded) closeSearch();
-            else openSearch();
+            if (searchModal && searchModal.style.display !== 'none') {
+              closeSearch();
+            } else {
+              openSearch();
+            }
           }
         });
       });
