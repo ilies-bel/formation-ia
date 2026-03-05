@@ -1,42 +1,42 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink-950: #0c0a09;
-  --color-ink-900: #151210;
-  --color-ink-800: #1e1a17;
-  --color-ink-700: #2a2520;
-  --color-ink-600: #3d3630;
-  --color-ink-500: #5c534b;
-  --color-ink-400: #7d7268;
-  --color-ink-300: #a69a8e;
-  --color-ink-200: #ccc2b6;
-  --color-ink-100: #e8e1d9;
-  --color-ink-50: #f5f0eb;
+  --color-navy-950: #141720;
+  --color-navy-900: #1a1e2a;
+  --color-navy-800: #1f2533;
+  --color-navy-700: #2a3045;
+  --color-navy-600: #3d4560;
+  --color-navy-500: #566480;
+  --color-navy-400: #7080a0;
+  --color-navy-300: #94a3bb;
+  --color-navy-200: #b0bdd0;
+  --color-navy-100: #d4dce8;
+  --color-navy-50: #eef1f6;
 
-  --color-gold-600: #b8863a;
-  --color-gold-500: #d4a574;
-  --color-gold-400: #e2bf8a;
-  --color-gold-300: #f0d9a8;
+  --color-acton-700: #5e00ab;
+  --color-acton-600: #7a00df;
+  --color-acton-500: #9b33f0;
+  --color-acton-400: #b366f5;
 
-  --color-sage-600: #5a9a6b;
-  --color-sage-500: #7db88f;
-  --color-sage-400: #9acca8;
+  --color-green-600: #00a86b;
+  --color-green-500: #00d084;
+  --color-green-400: #33db9d;
 
-  --color-coral-600: #b85a4a;
-  --color-coral-500: #c47b7b;
-  --color-coral-400: #d9918a;
+  --color-red-600: #c53030;
+  --color-red-500: #e53e3e;
+  --color-red-400: #fc8181;
 
-  --color-amber-500: #e2a94e;
-  --color-amber-400: #f0c06a;
+  --color-blue-500: #0693e3;
+  --color-blue-400: #34a9ea;
 
-  --font-display: 'Crimson Pro', 'Georgia', serif;
-  --font-sans: 'Manrope', 'Avenir', system-ui, sans-serif;
+  --font-display: 'DM Sans', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 html {
-  background-color: var(--color-ink-950);
-  color: var(--color-ink-100);
+  background-color: var(--color-navy-950);
+  color: var(--color-navy-100);
   font-family: var(--font-sans);
   scroll-behavior: smooth;
 }
@@ -60,8 +60,8 @@ body::before {
 }
 
 ::selection {
-  background-color: var(--color-gold-500);
-  color: var(--color-ink-950);
+  background-color: var(--color-acton-600);
+  color: var(--color-navy-950);
 }
 
 ::-webkit-scrollbar {
@@ -70,16 +70,16 @@ body::before {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-ink-900);
+  background: var(--color-navy-900);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-ink-600);
+  background: var(--color-navy-600);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-ink-500);
+  background: var(--color-navy-500);
 }
 
 /* Page load animations */
