@@ -51,11 +51,10 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
     <!-- Course header -->
     <div class="mb-12">
       <nav
-        class="mb-6 flex items-center gap-2 text-sm text-slate-500"
+        class="text-navy-500 mb-6 flex items-center gap-2 text-sm"
         aria-label="Breadcrumb"
       >
-        <a href={base} class="transition-colors hover:text-slate-300">Accueil</a
-        >
+        <a href={base} class="hover:text-navy-300 transition-colors">Accueil</a>
         <svg
           class="h-4 w-4"
           fill="none"
@@ -67,16 +66,16 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
             stroke-width="2"
             d="M9 5l7 7-7 7"></path></svg
         >
-        <span class="text-slate-300">{title}</span>
+        <span class="text-navy-300">{title}</span>
       </nav>
 
-      <h1 class="mb-4 text-3xl font-bold text-slate-100 lg:text-4xl">
+      <h1 class="text-navy-100 mb-4 text-3xl font-bold lg:text-4xl">
         {title}
       </h1>
-      <p class="mb-6 text-lg leading-relaxed text-slate-400">{description}</p>
+      <p class="text-navy-400 mb-6 text-lg leading-relaxed">{description}</p>
 
       <div class="flex flex-wrap items-center gap-4">
-        <div class="flex items-center gap-2 text-sm text-slate-500">
+        <div class="text-navy-500 flex items-center gap-2 text-sm">
           <svg
             class="h-4 w-4"
             fill="none"
@@ -91,7 +90,7 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
           >
           {totalLessons} leçons
         </div>
-        <div class="flex items-center gap-2 text-sm text-slate-500">
+        <div class="text-navy-500 flex items-center gap-2 text-sm">
           <svg
             class="h-4 w-4"
             fill="none"
@@ -113,7 +112,7 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
     <div class="mb-8">
       <div class="mb-4 flex items-center gap-2">
         <svg
-          class="h-5 w-5 text-violet-400"
+          class="text-acton-500 h-5 w-5"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -123,11 +122,11 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
             stroke-width="2"
             d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg
         >
-        <h2 class="text-base font-semibold text-slate-200">
+        <h2 class="text-navy-200 text-base font-semibold">
           Evaluez votre niveau
         </h2>
       </div>
-      <p class="mb-4 text-sm text-slate-400">
+      <p class="text-navy-400 mb-4 text-sm">
         Repondez a 10 questions pour estimer vos connaissances en IA et savoir
         par ou commencer.
       </p>
@@ -137,10 +136,10 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
     <!-- Objectifs globaux -->
     {
       objectifsGlobaux && objectifsGlobaux.length > 0 && (
-        <div class="mb-8 rounded-xl border border-slate-800 bg-slate-900/50 p-6">
-          <h2 class="mb-4 flex items-center gap-2 text-base font-semibold text-slate-200">
+        <div class="border-navy-800 bg-navy-900/50 mb-8 rounded-xl border p-6">
+          <h2 class="text-navy-200 mb-4 flex items-center gap-2 text-base font-semibold">
             <svg
-              class="h-5 w-5 text-violet-400"
+              class="text-acton-500 h-5 w-5"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -156,9 +155,9 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
           </h2>
           <ul class="space-y-2">
             {objectifsGlobaux.map((obj: string) => (
-              <li class="flex items-start gap-2 text-sm text-slate-400">
+              <li class="text-navy-400 flex items-start gap-2 text-sm">
                 <svg
-                  class="mt-0.5 h-4 w-4 shrink-0 text-violet-400/60"
+                  class="text-acton-500/60 mt-0.5 h-4 w-4 shrink-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -183,35 +182,35 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
       hasMetadata && (
         <div class="mb-8 grid gap-4 sm:grid-cols-2">
           {publicCible && (
-            <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-              <div class="mb-1 text-xs font-medium tracking-wider text-slate-500 uppercase">
+            <div class="border-navy-800 bg-navy-900/50 rounded-xl border p-4">
+              <div class="text-navy-500 mb-1 text-xs font-medium tracking-wider uppercase">
                 Public cible
               </div>
-              <div class="text-sm text-slate-300">{publicCible}</div>
+              <div class="text-navy-300 text-sm">{publicCible}</div>
             </div>
           )}
           {prerequis && (
-            <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-              <div class="mb-1 text-xs font-medium tracking-wider text-slate-500 uppercase">
+            <div class="border-navy-800 bg-navy-900/50 rounded-xl border p-4">
+              <div class="text-navy-500 mb-1 text-xs font-medium tracking-wider uppercase">
                 Prérequis
               </div>
-              <div class="text-sm text-slate-300">{prerequis}</div>
+              <div class="text-navy-300 text-sm">{prerequis}</div>
             </div>
           )}
           {format && (
-            <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-              <div class="mb-1 text-xs font-medium tracking-wider text-slate-500 uppercase">
+            <div class="border-navy-800 bg-navy-900/50 rounded-xl border p-4">
+              <div class="text-navy-500 mb-1 text-xs font-medium tracking-wider uppercase">
                 Format
               </div>
-              <div class="text-sm text-slate-300">{format}</div>
+              <div class="text-navy-300 text-sm">{format}</div>
             </div>
           )}
           {livrableFinal && (
-            <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-              <div class="mb-1 text-xs font-medium tracking-wider text-slate-500 uppercase">
+            <div class="border-navy-800 bg-navy-900/50 rounded-xl border p-4">
+              <div class="text-navy-500 mb-1 text-xs font-medium tracking-wider uppercase">
                 Livrable final
               </div>
-              <div class="text-sm text-slate-300">{livrableFinal}</div>
+              <div class="text-navy-300 text-sm">{livrableFinal}</div>
             </div>
           )}
         </div>
@@ -219,18 +218,17 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
     }
 
     <!-- Course progress -->
-    <div class="mb-10 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+    <div class="border-navy-800 bg-navy-900/50 mb-10 rounded-xl border p-4">
       <div class="mb-3 flex items-center justify-between">
-        <span class="text-sm font-medium text-slate-300">Votre progression</span
-        >
-        <span class="text-sm text-slate-500" id="progress-text"
+        <span class="text-navy-300 text-sm font-medium">Votre progression</span>
+        <span class="text-navy-500 text-sm" id="progress-text"
           >0 / {totalLessons} leçons</span
         >
       </div>
-      <div class="h-2 overflow-hidden rounded-full bg-slate-800">
+      <div class="bg-navy-800 h-2 overflow-hidden rounded-full">
         <div
           id="course-progress-fill"
-          class="h-full rounded-full bg-gradient-to-r from-violet-600 to-violet-400 transition-all duration-500"
+          class="from-acton-700 to-acton-500 h-full rounded-full bg-gradient-to-r transition-all duration-500"
           style="width: 0%"
         >
         </div>
@@ -241,18 +239,18 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
     <div class="space-y-6">
       {
         modules.map((module: Module, moduleIndex: number) => (
-          <div class="overflow-hidden rounded-xl border border-slate-800">
-            <div class="border-b border-slate-800 bg-slate-900/80 px-6 py-4">
+          <div class="border-navy-800 overflow-hidden rounded-xl border">
+            <div class="border-navy-800 bg-navy-900/80 border-b px-6 py-4">
               <div class="flex items-center justify-between gap-3">
-                <h2 class="text-base font-semibold text-slate-200">
-                  <span class="mr-2 text-violet-400">Module {moduleIndex}</span>
+                <h2 class="text-navy-200 text-base font-semibold">
+                  <span class="text-acton-500 mr-2">Module {moduleIndex}</span>
                   {module.title}
                 </h2>
                 {module.public && (
                   <span
                     class={`shrink-0 rounded-md px-2 py-0.5 text-xs font-medium ${
                       module.public === 'tous'
-                        ? 'border border-emerald-500/20 bg-emerald-500/10 text-emerald-400'
+                        ? 'border border-green-500/20 bg-green-500/10 text-green-400'
                         : 'border border-sky-500/20 bg-sky-500/10 text-sky-400'
                     }`}
                   >
@@ -264,8 +262,8 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
               {module.objectifs && module.objectifs.length > 0 && (
                 <ul class="mt-3 space-y-1">
                   {module.objectifs.map((obj: string) => (
-                    <li class="flex items-start gap-2 text-sm text-slate-400">
-                      <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-violet-400/60" />
+                    <li class="text-navy-400 flex items-start gap-2 text-sm">
+                      <span class="bg-acton-500/60 mt-1.5 h-1 w-1 shrink-0 rounded-full" />
                       {obj}
                     </li>
                   ))}
@@ -287,8 +285,8 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
                       d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                     />
                   </svg>
-                  <span class="text-slate-400">
-                    <span class="font-medium text-slate-300">Livrable :</span>{' '}
+                  <span class="text-navy-400">
+                    <span class="text-navy-300 font-medium">Livrable :</span>{' '}
                     {module.livrable}
                   </span>
                 </div>
@@ -296,13 +294,13 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
 
               {module.exercices && module.exercices.length > 0 && (
                 <div class="mt-3">
-                  <div class="mb-1 text-xs font-medium tracking-wider text-slate-500 uppercase">
+                  <div class="text-navy-500 mb-1 text-xs font-medium tracking-wider uppercase">
                     Exercices
                   </div>
                   <ul class="space-y-1">
                     {module.exercices.map((ex: string) => (
-                      <li class="flex items-start gap-2 text-sm text-slate-400">
-                        <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-emerald-400/60" />
+                      <li class="text-navy-400 flex items-start gap-2 text-sm">
+                        <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-green-400/60" />
                         {ex}
                       </li>
                     ))}
@@ -310,24 +308,24 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
                 </div>
               )}
             </div>
-            <ul class="divide-y divide-slate-800/50">
+            <ul class="divide-navy-800/50 divide-y">
               {module.lessons.map((lesson: Lesson, lessonIndex: number) => (
                 <li>
                   <a
                     href={`${base}lessons/${course.id}/${lesson.slug}`}
                     data-lesson-item={lesson.slug}
-                    class="group flex items-center gap-4 px-6 py-4 transition-colors hover:bg-slate-800/30"
+                    class="group hover:bg-navy-800/30 flex items-center gap-4 px-6 py-4 transition-colors"
                   >
-                    <div class="lesson-number flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-700 text-sm text-slate-500 transition-colors group-hover:border-violet-500/40 group-hover:text-violet-400">
+                    <div class="lesson-number border-navy-700 text-navy-500 group-hover:border-acton-600/40 group-hover:text-acton-500 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-sm transition-colors">
                       {lessonIndex + 1}
                     </div>
                     <div class="min-w-0 flex-1">
-                      <div class="text-sm font-medium text-slate-300 transition-colors group-hover:text-slate-100">
+                      <div class="text-navy-300 group-hover:text-navy-100 text-sm font-medium transition-colors">
                         {lesson.title}
                       </div>
                     </div>
                     <svg
-                      class="h-4 w-4 shrink-0 text-slate-600 transition-colors group-hover:text-slate-400"
+                      class="text-navy-600 group-hover:text-navy-400 h-4 w-4 shrink-0 transition-colors"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -372,9 +370,9 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
         const numEl = item.querySelector('.lesson-number');
         if (numEl) {
           numEl.innerHTML =
-            '<svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>';
-          numEl.classList.add('border-emerald-500/30', 'bg-emerald-500/10');
-          numEl.classList.remove('border-slate-700');
+            '<svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>';
+          numEl.classList.add('border-green-500/30', 'bg-green-500/10');
+          numEl.classList.remove('border-navy-700');
         }
       });
     })();
