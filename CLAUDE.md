@@ -26,6 +26,17 @@ Beads provide **traceability** (what changed, why, by whom) and worktrees provid
 - Every change has an audit trail back to a bead
 - User merges via UI after CI passes — no surprise commits
 
+## Pre-Commit Checks
+
+**Before every commit, agents MUST run and fix pre-commit checks.** Never use `--no-verify`.
+
+1. **Run lint-staged**: `cd frontend && npx lint-staged` — fixes ESLint + Prettier on staged files
+2. **Run knip**: `cd frontend && npx knip` — detects unused exports/dependencies
+3. **Fix any errors** before committing. If lint-staged auto-fixes files, re-stage them (`git add`).
+4. **Do not commit** until all checks pass cleanly.
+
+This applies to all agents (orchestrator, supervisors, subagents) working in any worktree.
+
 ## Investigation Before Delegation
 
 **Lead with evidence, not assumptions.** Before delegating any work:
@@ -107,6 +118,17 @@ Cross-domain = Epic. No exceptions.
 3. `bd ready` to find unblocked children → dispatch ALL ready in parallel
 4. Repeat step 3 as children complete
 5. `bd close {EPIC_ID}` when all merged
+
+## Feature Validation & Worktree Cleanup
+
+After a supervisor completes work in a worktree:
+
+1. **Merge immediately** — Merge the worktree branch into main: `git merge {branch} --no-edit`. Clean up the worktree and branch right away.
+2. **Prompt for validation** — Tell the user how to test (URL, command, steps) and ask them to confirm the feature works using AskUserQuestion.
+3. **On validation** — Done. Close the bead.
+4. **On rejection** — Revert the merge: `git revert -m 1 HEAD --no-edit`. Then investigate, create a follow-up bead, and dispatch a fix.
+
+**Merge first, validate after. Revert if rejected.**
 
 ## Bug Fixes & Follow-Up
 
