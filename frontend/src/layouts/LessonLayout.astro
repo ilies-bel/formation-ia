@@ -8,13 +8,11 @@ interface Props {
   courseSlug: string;
   courseTitle: string;
   lessonSlug: string;
-  duration: string;
   modules: Array<{
     title: string;
     lessons: Array<{
       slug: string;
       title: string;
-      duration: string;
     }>;
   }>;
   prevLesson?: { slug: string; title: string } | null;
