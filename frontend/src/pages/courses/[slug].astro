@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LevelQuiz from '../../components/LevelQuiz.tsx';
 import { getCollection } from 'astro:content';
+import MaturityStepper from '../../components/MaturityStepper.astro';
 
 export async function getStaticPaths() {
   const courses = await getCollection('courses');
@@ -131,6 +132,11 @@ const hasMetadata = publicCible || prerequis || format || livrableFinal;
         par ou commencer.
       </p>
       <LevelQuiz client:load basePath={base} />
+    </div>
+
+    <!-- Niveaux de maturité IA -->
+    <div class="mb-8">
+      <MaturityStepper basePath={base} courseSlug={course.id} />
     </div>
 
     <!-- Objectifs globaux -->
