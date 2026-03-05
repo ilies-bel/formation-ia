@@ -140,9 +140,9 @@ function getLevel(score: number, total: number): LevelResult {
   if (pct <= 40) {
     return {
       level: 'Debutant',
-      color: 'text-sage-400',
-      bg: 'bg-sage-500/10',
-      border: 'border-sage-500/30',
+      color: 'text-green-400',
+      bg: 'bg-green-500/10',
+      border: 'border-green-500/30',
       description:
         "Vous debutez avec l'IA appliquee — c'est le moment ideal pour commencer ! Nous vous recommandons de demarrer par le Module 0 (Fondations et Mindset) pour poser les bases et progresser sereinement.",
     };
@@ -150,18 +150,18 @@ function getLevel(score: number, total: number): LevelResult {
   if (pct <= 70) {
     return {
       level: 'Intermediaire',
-      color: 'text-amber-400',
-      bg: 'bg-amber-500/10',
-      border: 'border-amber-500/30',
+      color: 'text-blue-400',
+      bg: 'bg-blue-500/10',
+      border: 'border-blue-500/30',
       description:
         'Vous avez de bonnes bases en IA. Pour aller plus loin, concentrez-vous sur les modules avances : Spec-Driven Development (M5), Developpement Agentique (M6) et le projet AGENT.md (M7).',
     };
   }
   return {
     level: 'Avance',
-    color: 'text-coral-400',
-    bg: 'bg-coral-500/10',
-    border: 'border-coral-500/30',
+    color: 'text-red-400',
+    bg: 'bg-red-500/10',
+    border: 'border-red-500/30',
     description:
       "Vous maitrisez bien les concepts de l'IA appliquee. Foncez directement vers le Module 7 pour realiser le projet capstone AGENT.md et structurer vos workflows agentiques.",
   };
@@ -214,48 +214,48 @@ export default function LevelQuiz({ basePath = '' }: LevelQuizProps) {
   if (finished) {
     const result = getLevel(score, questions.length);
     return (
-      <div className="border-ink-700/40 bg-ink-900/80 rounded-2xl border p-8 text-center">
+      <div className="border-navy-700/40 bg-navy-900/80 rounded-2xl border p-8 text-center">
         <div className="mb-6">
-          <div className="text-ink-500 mb-3 text-sm tracking-wider uppercase">
+          <div className="text-navy-500 mb-3 text-sm tracking-wider uppercase">
             Votre niveau estime
           </div>
           <div
-            className={`font-display inline-block rounded-xl border px-6 py-2 text-3xl font-bold ${result.bg} ${result.color} ${result.border}`}
+            className={`font-sans inline-block rounded-xl border px-6 py-2 text-3xl font-bold ${result.bg} ${result.color} ${result.border}`}
           >
             {result.level}
           </div>
         </div>
 
         <div className="mb-6">
-          <div className="font-display text-ink-50 mb-1 text-4xl font-bold">
+          <div className="font-sans text-navy-50 mb-1 text-4xl font-bold">
             {score} / {questions.length}
           </div>
-          <div className="text-ink-500 text-sm">bonnes reponses</div>
+          <div className="text-navy-500 text-sm">bonnes reponses</div>
         </div>
 
-        <div className="bg-ink-800 mx-auto mb-6 h-2.5 w-full max-w-xs rounded-full">
+        <div className="bg-navy-800 mx-auto mb-6 h-2.5 w-full max-w-xs rounded-full">
           <div
-            className="from-gold-600 to-gold-400 h-full rounded-full bg-gradient-to-r transition-all duration-700"
+            className="from-acton-700 to-acton-500 h-full rounded-full bg-gradient-to-r transition-all duration-700"
             style={{
               width: `${Math.round((score / questions.length) * 100)}%`,
             }}
           />
         </div>
 
-        <p className="text-ink-300 mx-auto mb-8 max-w-md text-sm leading-relaxed">
+        <p className="text-navy-300 mx-auto mb-8 max-w-md text-sm leading-relaxed">
           {result.description}
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
           <button
             onClick={handleRestart}
-            className="border-ink-700/40 text-ink-200 hover:border-ink-600 hover:bg-ink-800/50 rounded-xl border px-5 py-2.5 text-sm font-semibold transition-all duration-200"
+            className="border-navy-700/40 text-navy-200 hover:border-navy-600 hover:bg-navy-800/50 rounded-xl border px-5 py-2.5 text-sm font-semibold transition-all duration-200"
           >
             Refaire le quiz
           </button>
           <a
             href={`${basePath}courses/ia-appliquee-metiers-tech`}
-            className="from-gold-600 to-gold-500 text-ink-950 hover:shadow-gold-500/20 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:shadow-lg"
+            className="from-acton-700 to-acton-600 text-navy-950 hover:shadow-acton-600/20 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:shadow-lg"
           >
             Commencer la formation
             <svg
@@ -286,25 +286,25 @@ export default function LevelQuiz({ basePath = '' }: LevelQuizProps) {
         : 'Difficile';
   const difficultyColor =
     q.difficulty === 'debutant'
-      ? 'text-sage-400'
+      ? 'text-green-400'
       : q.difficulty === 'intermediaire'
-        ? 'text-amber-400'
-        : 'text-coral-400';
+        ? 'text-blue-400'
+        : 'text-red-400';
 
   return (
-    <div className="border-ink-700/40 bg-ink-900/80 overflow-hidden rounded-2xl border">
+    <div className="border-navy-700/40 bg-navy-900/80 overflow-hidden rounded-2xl border">
       {/* Progress bar */}
-      <div className="bg-ink-800 h-1">
+      <div className="bg-navy-800 h-1">
         <div
-          className="from-gold-600 to-gold-400 h-full bg-gradient-to-r transition-all duration-500"
+          className="from-acton-700 to-acton-500 h-full bg-gradient-to-r transition-all duration-500"
           style={{ width: `${progress}%` }}
         />
       </div>
 
       {/* Header */}
-      <div className="border-ink-800/40 flex items-center justify-between border-b px-6 py-4">
+      <div className="border-navy-800/40 flex items-center justify-between border-b px-6 py-4">
         <div className="flex items-center gap-3">
-          <span className="text-gold-400 text-sm font-semibold">
+          <span className="text-acton-500 text-sm font-semibold">
             Question {currentQ + 1} / {questions.length}
           </span>
           <span
@@ -316,7 +316,7 @@ export default function LevelQuiz({ basePath = '' }: LevelQuizProps) {
       </div>
 
       <div className="p-6">
-        <h4 className="font-display text-ink-50 mb-6 text-lg font-semibold">
+        <h4 className="font-sans text-navy-50 mb-6 text-lg font-semibold">
           {q.question}
         </h4>
 
@@ -326,17 +326,17 @@ export default function LevelQuiz({ basePath = '' }: LevelQuizProps) {
               'w-full text-left px-4 py-3.5 rounded-xl border text-sm transition-all duration-200 ';
             if (answered) {
               if (i === q.correct) {
-                classes += 'border-sage-500/40 bg-sage-500/10 text-sage-400';
+                classes += 'border-green-500/40 bg-green-500/10 text-green-400';
               } else if (i === selected) {
-                classes += 'border-coral-500/40 bg-coral-500/10 text-coral-400';
+                classes += 'border-red-500/40 bg-red-500/10 text-red-400';
               } else {
-                classes += 'border-ink-700/30 bg-ink-800/30 text-ink-500';
+                classes += 'border-navy-700/30 bg-navy-800/30 text-navy-500';
               }
             } else if (i === selected) {
-              classes += 'border-gold-500/40 bg-gold-500/10 text-gold-400';
+              classes += 'border-acton-600/40 bg-acton-600/10 text-acton-500';
             } else {
               classes +=
-                'border-ink-700/30 hover:border-ink-600 hover:bg-ink-800/50 text-ink-200';
+                'border-navy-700/30 hover:border-navy-600 hover:bg-navy-800/50 text-navy-200';
             }
 
             return (
@@ -362,14 +362,14 @@ export default function LevelQuiz({ basePath = '' }: LevelQuizProps) {
             <button
               onClick={handleSubmit}
               disabled={selected === null}
-              className="from-gold-600 to-gold-500 disabled:from-ink-700 disabled:to-ink-700 disabled:text-ink-500 text-ink-950 hover:shadow-gold-500/20 rounded-xl bg-gradient-to-r px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:shadow-lg"
+              className="from-acton-700 to-acton-600 disabled:from-navy-700 disabled:to-navy-700 disabled:text-navy-500 text-navy-950 hover:shadow-acton-600/20 rounded-xl bg-gradient-to-r px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:shadow-lg"
             >
               Valider
             </button>
           ) : (
             <button
               onClick={handleNext}
-              className="from-gold-600 to-gold-500 text-ink-950 hover:shadow-gold-500/20 rounded-xl bg-gradient-to-r px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:shadow-lg"
+              className="from-acton-700 to-acton-600 text-navy-950 hover:shadow-acton-600/20 rounded-xl bg-gradient-to-r px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:shadow-lg"
             >
               {currentQ < questions.length - 1
                 ? 'Question suivante'
